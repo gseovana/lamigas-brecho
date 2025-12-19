@@ -1,0 +1,112 @@
+/* src/components/Login/Login.css */
+
+.login-page {
+  background-color: var(--cor-fundo-creme);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between; /* Empurra o footer para baixo */
+}
+
+.login-container {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding-top: 100px; /* Espaço para a navbar */
+  padding-bottom: 40px;
+}
+
+.login-card {
+  background-color: white;
+  padding: 40px;
+  border-radius: 15px;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+  width: 100%;
+  max-width: 400px;
+  border-top: 5px solid var(--cor-destaque-red); /* Detalhe colorido no topo */
+}
+
+.login-card h2 {
+  text-align: center;
+  color: var(--cor-destaque-red);
+  margin-bottom: 30px;
+}
+
+.form-group {
+  margin-bottom: 15px;
+}
+
+.form-group label {
+  display: block;
+  margin-bottom: 5px;
+  color: var(--cor-navbar-verde);
+  font-weight: bold;
+}
+
+.form-group input {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  font-size: 16px;
+}
+
+/* --- Link de Cadastro abaixo da senha --- */
+.cadastro-link {
+  text-align: right;
+  margin-bottom: 25px;
+  font-size: 0.9rem;
+  color: #666;
+}
+
+.cadastro-link a {
+  color: var(--cor-destaque-red);
+  text-decoration: none;
+}
+
+.cadastro-link a:hover {
+  text-decoration: underline;
+}
+
+/* --- Botões Lado a Lado --- */
+.form-actions {
+  display: flex;
+  justify-content: space-between; /* Separa os botões */
+  gap: 15px; /* Espaço entre eles */
+}
+
+/* Botão Genérico */
+.form-actions button {
+  flex: 1; /* Faz os dois terem o mesmo tamanho */
+  padding: 12px;
+  border-radius: 50px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: 0.3s;
+  font-size: 1rem;
+}
+
+/* Botão Voltar (Estilo Secundário/Cinza) */
+.btn-back {
+  background-color: #e0e0e0;
+  color: #333;
+  border: none;
+}
+
+.btn-back:hover {
+  background-color: #dcdcdc;
+  transform: translateY(-2px);
+}
+
+/* Botão Entrar (Estilo Primário/Verde) */
+.btn-submit {
+  background-color: var(--cor-navbar-verde);
+  color: white;
+  border: none;
+}
+
+.btn-submit:hover {
+  background-color: var(--cor-destaque-red); /* Muda cor no hover */
+  transform: translateY(-2px);
+}

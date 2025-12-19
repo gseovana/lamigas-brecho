@@ -1,0 +1,20 @@
+/* index.css */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  width: 100vw;
+  overflow-x: hidden; /* Evita rolagem lateral indesejada */
+  background-color: #ffffff;
+}
+
+#root {
+  max-width: 100%;    /* O padrão costuma ser 1280px, mude para 100% */
+  margin: 0;          /* Remove margens automáticas que centralizam */
+  padding: 0;
+  width: 100%;        /* Força ocupar tudo */
+  text-align: left;   /* O padrão as vezes vem centralizado */
+}

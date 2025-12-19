@@ -1,0 +1,26 @@
+:root {
+  /* Sua Nova Paleta */
+  --cor-escura: #1B211A;      /* Preto Esverdeado (Textos, Footer) */
+  --cor-primaria: #628141;    /* Verde Médio (Botões principais, Destaques) */
+  --cor-secundaria: #8BAE66;  /* Verde Claro (Hover, Detalhes) */
+  --cor-bege: #EBD5AB;        /* Bege (Fundos, Cards) */
+  --cor-branco: #ffffff;
+}
+
+/* Reset básico (que já tínhamos) */
+html, body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  font-family: 'Inter', sans-serif; /* Ou a fonte que você estiver usando */
+  color: var(--cor-escura); /* O texto padrão agora será esse tom escuro chique */
+  background-color: var(--cor-branco);
+}
+
+#root {
+  width: 100%;
+  max-width: none;
+  margin: 0;
+  padding: 0;
+}
