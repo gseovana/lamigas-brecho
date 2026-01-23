@@ -2,7 +2,9 @@ import React, { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { auth } from '../../services/firebaseConfig'; 
 import { signInWithEmailAndPassword } from 'firebase/auth'; 
-import logo from "../../assets/logo.png"; 
+
+// 1. Importe o Navbar (O logo saiu daqui pois agora vive dentro do Navbar)
+import Navbar from '../Navbar/Navbar'; 
 
 import './Login.css'; 
 import '../Home/home.css'; 
@@ -16,7 +18,7 @@ export default function Login() {
     e.preventDefault();
     try {
       await signInWithEmailAndPassword(auth, email, senha);
-      alert("Login realizado com sucesso! Bem-vinda.");
+      // Não precisamos de alert, o redirecionamento já deixa claro
       navigate('/'); 
     } catch (error) {
       console.error(error);
@@ -27,19 +29,9 @@ export default function Login() {
   return (
     <div className="login-page">
       
-      {/* --- NAVBAR --- */}
-      <nav className="navbar" style={{zIndex: 9999}}>
-        <Link to="/" className="logo-container">
-           <img src={logo} alt="Logo Lamigas Brechó" className="logo-img" />
-        </Link>
-        <ul className="nav-links">
-          <li><Link to="/">Início</Link></li>
-          <li><Link to="/">Sobre</Link></li>
-          <li><Link to="/cadastro" className="btn-login">Criar Conta</Link></li>
-        </ul>
-      </nav>
+      {/* 2. Substituímos todo aquele <nav> gigante por isso: */}
+      <Navbar />
 
-      {/* --- CARD DE LOGIN --- */}
       <div className="login-container">
         <div className="login-card">
           <h2>Bem-vindo de volta!</h2>
@@ -68,15 +60,11 @@ export default function Login() {
               />
             </div>
 
-            {/* Link "Não tem conta?" */}
             <div className="cadastro-link">
               <span>Não tem conta? <Link to="/cadastro"><strong>Cadastre-se</strong></Link></span>
             </div>
 
-            {/* Botões Lado a Lado (Voltar e Entrar) */}
             <div className="form-actions">
-              
-              {/* Botão VOLTAR (Esquerda) */}
               <button 
                 type="button" 
                 className="btn-back" 
@@ -85,18 +73,15 @@ export default function Login() {
                 Voltar
               </button>
 
-              {/* Botão ENTRAR (Direita) */}
               <button type="submit" className="btn-submit">
                 Entrar
               </button>
-
             </div>
 
           </form>
         </div>
       </div>
 
-      {/* --- FOOTER --- */}
       <footer className="footer">
         <div className="footer-content">
           <div className="footer-section">

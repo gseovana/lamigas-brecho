@@ -13,7 +13,7 @@
   display: flex;
   justify-content: center;
   align-items: center;
-  padding-top: 100px; /* Espaço para a navbar */
+  padding-top: 20px; /* Espaço para a navbar */
   padding-bottom: 40px;
 }
 

@@ -1,11 +1,11 @@
 import React, { useState, useEffect } from 'react';
-import { useNavigate, Link } from 'react-router-dom';
+import { useNavigate } from 'react-router-dom';
 import { db, auth } from '../../services/firebaseConfig'; 
 import { collection, addDoc } from 'firebase/firestore'; 
 import { onAuthStateChanged } from 'firebase/auth';
-import logo from "../../assets/logo.png";
-import '../Login/Login.css'; // Reaproveitando o CSS bonito do Login
-import '../Home/home.css';
+import Navbar from '../Navbar/Navbar';
+import '../Login/Login.css'; 
+import Footer from '../Footer/Footer';
 
 export default function CadastroPeca() {
   const [nomePeca, setNomePeca] = useState('');
@@ -16,7 +16,6 @@ export default function CadastroPeca() {
   
   const navigate = useNavigate();
 
-  // Verificar se usuário está logado ao entrar na tela
   useEffect(() => {
     const unsubscribe = onAuthStateChanged(auth, (user) => {
       if (!user) {
@@ -32,20 +31,18 @@ export default function CadastroPeca() {
     setLoading(true);
 
     try {
-      // --- O CÓDIGO QUE A PROFESSORA QUER (addDoc) ---
-      // Cria um documento novo na coleção "produtos"
       await addDoc(collection(db, "produtos"), {
         nome: nomePeca,
         tamanho: tamanho,
-        preco: parseFloat(preco.replace(',', '.')), // Garante que salva como número (ex: 45.50)
+        preco: parseFloat(preco.replace(',', '.')),
         descricao: descricao,
-        uidUsuario: auth.currentUser.uid, // Salva o ID da dona da peça
-        nomeVendedora: auth.currentUser.displayName || "Desapego", // Salva o nome para mostrar depois
+        uidUsuario: auth.currentUser.uid,
+        nomeVendedora: auth.currentUser.displayName || "Desapego",
         dataCriacao: new Date()
       });
 
       alert("Peça publicada com sucesso! 🎉");
-      navigate('/'); // Volta para a Home para ver a peça lá
+      navigate('/'); 
 
     } catch (error) {
       console.error("Erro ao cadastrar:", error);
@@ -58,45 +55,36 @@ export default function CadastroPeca() {
   return (
     <div className="login-page">
       
-      {/* Navbar Simples */}
-      <nav className="navbar" style={{ justifyContent: 'space-between' }}>
-        <Link to="/" className="logo-container">
-           <img src={logo} alt="Logo" className="logo-img" />
-        </Link>
-        <div className="nav-actions">
-           <Link to="/" className="btn-back-nav">Cancelar</Link>
-        </div>
-      </nav>
+      {/* AQUI ESTÁ A MÁGICA: NAVBAR COMPLETA */}
+      <Navbar />
 
       <div className="login-container">
         <div className="login-card" style={{ maxWidth: '500px' }}>
           <h2>Desapegar de uma Peça</h2>
-          <p style={{textAlign:'center', marginBottom: '25px', color:'#666', fontSize: '0.9rem'}}>
-            Preencha os detalhes com carinho para vender mais rápido!
+          <p style={{textAlign:'center', marginBottom: '25px', color:'#666'}}>
+            Preencha os detalhes com carinho!
           </p>
           
           <form onSubmit={handleCadastrar}>
             
-            {/* Nome da Peça */}
             <div className="form-group">
               <label>O que você vai desapegar?</label>
               <input 
                 type="text" 
                 required 
-                placeholder="Ex: Jaqueta Jeans Vintage, Vestido Florido..."
+                placeholder="Ex: Jaqueta Jeans Vintage"
                 value={nomePeca}
                 onChange={(e) => setNomePeca(e.target.value)} 
               />
             </div>
 
-            {/* Linha Dupla: Tamanho + Preço */}
             <div className="form-row">
               <div className="form-group">
                 <label>Tamanho</label>
                 <input 
                   type="text" 
                   required 
-                  placeholder="Ex: M, 38, G..."
+                  placeholder="Ex: M, 38..."
                   value={tamanho}
                   onChange={(e) => setTamanho(e.target.value)} 
                 />
@@ -108,30 +96,22 @@ export default function CadastroPeca() {
                   type="number" 
                   required 
                   placeholder="Ex: 45.00"
-                  step="0.01" // Permite centavos
+                  step="0.01"
                   value={preco}
                   onChange={(e) => setPreco(e.target.value)} 
                 />
               </div>
             </div>
 
-            {/* Descrição */}
             <div className="form-group">
-              <label>Descrição e Detalhes</label>
+              <label>Descrição</label>
               <textarea 
                 required 
-                placeholder="Conte sobre o estado da peça, marca, tecido..."
+                placeholder="Detalhes da peça..."
                 value={descricao}
                 onChange={(e) => setDescricao(e.target.value)}
                 rows="4"
-                style={{
-                  width: '100%', 
-                  padding: '12px', 
-                  borderRadius: '8px', 
-                  border: '1px solid #ccc',
-                  fontFamily: 'Inter, sans-serif',
-                  resize: 'none'
-                }}
+                style={{width: '100%', padding: '12px', borderRadius: '8px', border: '1px solid #ccc'}}
               />
             </div>
 
@@ -145,27 +125,28 @@ export default function CadastroPeca() {
                 {loading ? "Publicando..." : "Publicar Peça ✨"}
               </button>
             </div>
+            
+            {/* Botão Cancelar discreto embaixo */}
+            <button 
+              type="button" 
+              onClick={() => navigate('/')} 
+              style={{
+                width:'100%', 
+                marginTop: '10px', 
+                background:'none', 
+                border:'none', 
+                color:'#999', 
+                cursor:'pointer'
+              }}
+            >
+              Cancelar
+            </button>
 
           </form>
         </div>
       </div>
 
-      <footer id="contato" className="footer">
-        <div className="footer-content">
-          <div className="footer-section">
-            <h3>Lamigas Brechó</h3>
-            <p>Projeto acadêmico de IHC.<br />UFOP - João Monlevade.</p>
-          </div>
-          <div className="footer-section">
-            <h3>Contato</h3>
-            <p>Instagram: @lamigasbrecho</p>
-            <p>Email: contato@lamigas.com</p>
-          </div>
-        </div>
-        <div className="footer-bottom">
-          <p>&copy; 2025 Lamigas Brechó. Feito com amor.</p>
-        </div>
-      </footer>
+      <Footer />
     </div>
   );
 }

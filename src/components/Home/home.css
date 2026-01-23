@@ -398,33 +398,6 @@ body {
 }
 
 /* =========================================
-   9. FOOTER
-   ========================================= */
-.footer {
-  background-color: var(--cor-destaque-red);
-  color: var(--cor-fundo-creme);
-  padding: 60px 20px 20px;
-  border-top: 5px solid var(--cor-acento-yellow);
-  font-family: sans-serif;
-  margin-top: auto;
-}
-
-.footer-content {
-  display: flex;
-  justify-content: space-around;
-  flex-wrap: wrap;
-  max-width: 1200px;
-  margin: 0 auto;
-  padding-bottom: 40px;
-  border-bottom: 1px solid rgba(255, 246, 218, 0.3);
-}
-
-.footer-section { margin: 15px 20px; min-width: 200px; }
-.footer-section h3 { font-size: 18px; margin-bottom: 20px; color: var(--cor-acento-yellow); text-transform: uppercase; font-weight: bold; }
-.footer-section p { font-size: 14px; line-height: 1.8; color: var(--cor-fundo-creme); opacity: 0.9; }
-.footer-bottom { text-align: center; padding-top: 20px; font-size: 12px; color: rgba(255, 246, 218, 0.6); }
-
-/* =========================================
    10. RESPONSIVIDADE
    ========================================= */
 @media (max-width: 768px) {

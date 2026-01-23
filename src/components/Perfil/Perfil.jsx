@@ -6,6 +6,8 @@ import { doc, getDoc, updateDoc } from 'firebase/firestore';
 import logo from "../../assets/logo.png";
 import '../Login/Login.css'; // Reaproveitando estilos
 import '../Home/home.css';   // Reaproveitando estilos
+import Navbar from '../Navbar/Navbar';
+import Footer from '../Footer/Footer';
 
 export default function Perfil() {
   const [user, setUser] = useState(null);
@@ -84,14 +86,7 @@ export default function Perfil() {
   return (
     <div className="login-page">
       {/* NAVBAR SIMPLES PARA VOLTAR */}
-      <nav className="navbar">
-        <Link to="/" className="logo-container">
-           <img src={logo} alt="Logo" className="logo-img" />
-        </Link>
-        <div className="nav-actions">
-           <Link to="/" className="btn-back-nav">Voltar para Home</Link>
-        </div>
-      </nav>
+      <Navbar />
 
       <div className="login-container">
         <div className="login-card" style={{maxWidth: '600px'}}>
@@ -105,7 +100,7 @@ export default function Perfil() {
             
             {/* --- NOME --- */}
             <div className="form-group">
-              <label>Nome Completo</label>
+              <label>Nome</label>
               {editando ? (
                 <input 
                   type="text" 
@@ -122,7 +117,7 @@ export default function Perfil() {
             <div className="form-group">
               <label>E-mail</label>
               <div className="dado-visualizacao bloqueado" title="O e-mail não pode ser alterado por aqui">
-                {email} 🔒
+                {email}
               </div>
             </div>
 
@@ -171,11 +166,7 @@ export default function Perfil() {
         </div>
       </div>
 
-      <footer className="footer">
-        <div className="footer-bottom">
-          <p>&copy; 2025 Lamigas Brechó.</p>
-        </div>
-      </footer>
+      <Footer  />
     </div>
   );
 }

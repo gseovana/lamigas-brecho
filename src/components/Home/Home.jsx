@@ -3,6 +3,8 @@ import { Link } from "react-router-dom";
 import logo from "../../assets/logo.png";
 import "../../styles.css";
 import "./home.css";
+import Navbar from '../Navbar/Navbar';
+import Footer from '../Footer/Footer';
 
 // Imports do Firebase
 import { auth, db } from '../../services/firebaseConfig';
@@ -82,60 +84,7 @@ export default function Home() {
       
       {/* --- NAVBAR --- */}
       {/* O CSS 'justify-content: flex-start' vai alinhar tudo à esquerda */}
-      <nav className="navbar" onClick={(e) => e.stopPropagation()}>
-        <Link to="/" className="logo-container">
-           <img src={logo} alt="Logo Lamigas" className="logo-img" />
-        </Link>
-        
-        <div className="nav-actions">
-          {user ? (
-            // === VERSÃO LOGADO (Ordem: Perfil -> Desapegar -> Carrinho) ===
-            <>
-              {/* 1. MENU PERFIL (Com dropdown) */}
-              <div className="user-menu-container">
-                <button className="user-btn" onClick={() => setMenuAberto(!menuAberto)}>
-                  <div className="user-avatar">
-                    <IconUsuario />
-                  </div>
-                  <span className="user-name">Olá, {getNomeUsuario()}</span>
-                </button>
-
-                {menuAberto && (
-                  <div className="dropdown-menu">
-                    <div className="dropdown-header">Minha Conta</div>
-                    <Link to="/perfil" className="dropdown-item">Meu Perfil</Link>
-                    <Link to="/compras" className="dropdown-item">Minhas Compras</Link>
-                    <Link to="/vendas" className="dropdown-item">Meus Itens à Venda</Link>
-                    <div className="dropdown-divider"></div>
-                    <button onClick={handleLogout} className="dropdown-item btn-logout">
-                      Sair
-                    </button>
-                  </div>
-                )}
-              </div>
-
-              {/* 2. BOTÃO DESAPEGAR */}
-              <Link to="/desapegar" className="link-desapegar">
-                <IconPlus /> Desapegar
-              </Link>
-
-              {/* 3. BOTÃO CARRINHO */}
-              <Link to="/carrinho" className="link-carrinho" title="Carrinho">
-                <IconCarrinho />
-                <span>Carrinho</span>
-              </Link>
-            </>
-          ) : (
-            // === VERSÃO VISITANTE ===
-            /* 'marginLeft: auto' empurra esses links para a direita, mantendo o padrão */
-            <ul className="nav-links" style={{marginLeft: 'auto'}}>
-              <li><a href="#inicio">Início</a></li>
-              <li><a href="#sobre">Sobre</a></li>
-              <li><Link to="/login" className="btn-login">Entrar</Link></li>
-            </ul>
-          )}
-        </div>
-      </nav>
+      <Navbar />
 
       {/* --- CONTEÚDO PRINCIPAL --- */}
       
@@ -228,23 +177,10 @@ export default function Home() {
         </>
       )}
 
-      {/* FOOTER (Fica sempre visível) */}
-      <footer id="contato" className="footer">
-        <div className="footer-content">
-          <div className="footer-section">
-            <h3>Lamigas Brechó</h3>
-            <p>Projeto acadêmico de IHC.<br />UFOP - João Monlevade.</p>
-          </div>
-          <div className="footer-section">
-            <h3>Contato</h3>
-            <p>Instagram: @lamigasbrecho</p>
-            <p>Email: contato@lamigas.com</p>
-          </div>
-        </div>
-        <div className="footer-bottom">
-          <p>&copy; 2025 Lamigas Brechó. Feito com amor.</p>
-        </div>
-      </footer>
+      <div>
+        {/* --- FOOTER --- */}
+       <Footer /> 
+      </div>
       
     </div>
   );
