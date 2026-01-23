@@ -1,29 +1,29 @@
+// Geovana Silva de Oliveira - 2022.2.8019
+// Laura Andrade Pires - 2022.2.8116
+
 import React, { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import { auth, db } from '../../services/firebaseConfig'; // Importamos o DB também
-import { createUserWithEmailAndPassword } from 'firebase/auth';
-import { doc, setDoc } from 'firebase/firestore'; // Funções para salvar no banco
+import { auth, db } from '../../services/firebaseConfig';
+import { createUserWithEmailAndPassword, updateProfile } from 'firebase/auth';
+import { doc, setDoc } from 'firebase/firestore';
 import logo from "../../assets/logo.png"; 
 
 import '../Login/Login.css'; 
 import '../Home/home.css'; 
 
 export default function Cadastro() {
+  const [nome, setNome] = useState('');
   const [email, setEmail] = useState('');
-  const [telefone, setTelefone] = useState(''); // Novo estado
+  const [telefone, setTelefone] = useState('');
   const [senha, setSenha] = useState('');
   const [confirmarSenha, setConfirmarSenha] = useState('');
   const navigate = useNavigate();
 
-  // Função para formatar o telefone (XX) XXXXX-XXXX
   const handlePhoneChange = (e) => {
-    let value = e.target.value.replace(/\D/g, ""); // Remove tudo que não é número
-    if (value.length > 11) value = value.slice(0, 11); // Limita tamanho
-
-    // Máscara visual
+    let value = e.target.value.replace(/\D/g, "");
+    if (value.length > 11) value = value.slice(0, 11);
     if (value.length > 2) value = `(${value.slice(0, 2)}) ${value.slice(2)}`;
     if (value.length > 7) value = `${value.slice(0, 9)}-${value.slice(9)}`;
-    
     setTelefone(value);
   };
 
@@ -41,19 +41,21 @@ export default function Cadastro() {
     }
 
     try {
-      // 1. Cria a conta de Autenticação (Email/Senha)
       const userCredential = await createUserWithEmailAndPassword(auth, email, senha);
       const user = userCredential.user;
 
-      // 2. Salva os dados extras (Telefone) no Firestore
-      // Criamos um documento na coleção "usuarios" com o mesmo ID da autenticação
+      await updateProfile(user, {
+        displayName: nome
+      });
+
       await setDoc(doc(db, "usuarios", user.uid), {
+        nome: nome,
         email: email,
         telefone: telefone,
         uid: user.uid
       });
       
-      alert("Conta criada com sucesso! Bem-vinda ao Lamigas.");
+      alert(`Conta criada com sucesso! Bem-vinda, ${nome}.`);
       navigate('/'); 
 
     } catch (error) {
@@ -69,7 +71,6 @@ export default function Cadastro() {
   return (
     <div className="login-page">
       
-      {/* --- NAVBAR --- */}
       <nav className="navbar" style={{zIndex: 9999}}>
         <Link to="/" className="logo-container">
            <img src={logo} alt="Logo Lamigas Brechó" className="logo-img" />
@@ -81,59 +82,72 @@ export default function Cadastro() {
         </ul>
       </nav>
 
-      {/* --- FORMULÁRIO --- */}
       <div className="login-container">
-        <div className="login-card">
+        <div className="login-card" style={{maxWidth: '500px'}}> 
           <h2>Crie sua conta</h2>
           
           <form onSubmit={handleCadastro}>
             
-            {/* Campo E-mail */}
+            {/* 1. NOME */}
             <div className="form-group">
-              <label>E-mail</label>
-              <input 
-                type="email" 
-                required 
-                placeholder="ex: seu@email.com"
-                value={email}
-                onChange={(e) => setEmail(e.target.value)} 
-              />
-            </div>
-
-            {/*Campo Telefone */}
-            <div className="form-group">
-              <label>WhatsApp / Telefone</label>
+              <label>Nome Completo</label>
               <input 
                 type="text" 
                 required 
-                placeholder="(00) 00000-0000"
-                value={telefone}
-                onChange={handlePhoneChange} 
+                placeholder="Como você quer ser chamado(a)?"
+                value={nome}
+                onChange={(e) => setNome(e.target.value)} 
               />
             </div>
 
-            {/* Campo Senha */}
-            <div className="form-group">
-              <label>Senha</label>
-              <input 
-                type="password" 
-                required 
-                placeholder="Mínimo 6 caracteres"
-                value={senha}
-                onChange={(e) => setSenha(e.target.value)} 
-              />
+            {/* 2. EMAIL + TELEFONE */}
+            <div className="form-row">
+              <div className="form-group">
+                <label>E-mail</label>
+                <input 
+                  type="email" 
+                  required 
+                  placeholder="ex: seu@email.com"
+                  value={email}
+                  onChange={(e) => setEmail(e.target.value)} 
+                />
+              </div>
+
+              <div className="form-group">
+                <label>WhatsApp</label>
+                <input 
+                  type="text" 
+                  required 
+                  placeholder="(00) 00000-0000"
+                  value={telefone}
+                  onChange={handlePhoneChange} 
+                />
+              </div>
             </div>
 
-            {/* Campo Confirmar Senha */}
-            <div className="form-group">
-              <label>Confirmar Senha</label>
-              <input 
-                type="password" 
-                required 
-                placeholder="Digite a senha novamente"
-                value={confirmarSenha}
-                onChange={(e) => setConfirmarSenha(e.target.value)} 
-              />
+            {/* 3. SENHAS */}
+            <div className="form-row">
+              <div className="form-group">
+                <label>Senha</label>
+                <input 
+                  type="password" 
+                  required 
+                  placeholder="Mínimo 6 dígitos"
+                  value={senha}
+                  onChange={(e) => setSenha(e.target.value)} 
+                />
+              </div>
+
+              <div className="form-group">
+                <label>Confirmar Senha</label>
+                <input 
+                  type="password" 
+                  required 
+                  placeholder="Repita a senha"
+                  value={confirmarSenha}
+                  onChange={(e) => setConfirmarSenha(e.target.value)} 
+                />
+              </div>
             </div>
 
             <div className="cadastro-link">
@@ -158,7 +172,6 @@ export default function Cadastro() {
         </div>
       </div>
 
-      {/* --- FOOTER --- */}
       <footer className="footer">
         <div className="footer-content">
           <div className="footer-section">

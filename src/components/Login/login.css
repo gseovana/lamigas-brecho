@@ -110,3 +110,96 @@
   background-color: var(--cor-destaque-red); /* Muda cor no hover */
   transform: translateY(-2px);
 }
+
+/* Cria uma linha para agrupar campos */
+.form-row {
+  display: flex;
+  gap: 15px; /* Espaço entre os dois campos */
+  margin-bottom: 15px; /* Espaço abaixo da linha */
+}
+
+/* Garante que cada campo ocupe 50% do espaço */
+.form-row .form-group {
+  flex: 1;
+  margin-bottom: 0; /* Remove a margem padrão para não bugar o alinhamento */
+  min-width: 0; /* Evita que o input estoure o tamanho em telas pequenas */
+}
+
+/* Ajuste para telas pequenas (Celular): volta a ficar um embaixo do outro */
+@media (max-width: 480px) {
+  .form-row {
+    flex-direction: column;
+    gap: 0;
+  }
+  .form-row .form-group {
+    margin-bottom: 15px;
+  }
+}
+
+/* --- ESTILOS ESPECÍFICOS DO PERFIL --- */
+
+.perfil-header {
+  text-align: center;
+  margin-bottom: 30px;
+  border-bottom: 1px solid #eee;
+  padding-bottom: 20px;
+}
+
+.perfil-header p {
+  color: #666;
+}
+
+/* Aparência do dado quando NÃO está editando */
+.dado-visualizacao {
+  padding: 12px;
+  background-color: #f9f9f9;
+  border-radius: 8px;
+  color: #333;
+  font-size: 16px;
+  border: 1px solid transparent;
+}
+
+.dado-visualizacao.bloqueado {
+  color: #999;
+  background-color: #f0f0f0;
+  cursor: not-allowed;
+}
+
+/* Input quando ESTÁ editando */
+.input-editavel {
+  border: 1px solid var(--cor-navbar-verde) !important;
+  background-color: #fff !important;
+}
+
+/* Botão Editar (Amarelo) */
+.btn-editar {
+  background-color: var(--cor-acento-yellow) !important;
+  color: var(--cor-destaque-red) !important;
+  width: 100%;
+  border: none;
+  padding: 12px;
+  border-radius: 50px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.btn-editar:hover {
+  transform: translateY(-2px);
+  filter: brightness(0.95);
+}
+
+.btn-back-nav {
+  text-decoration: none;
+  color: var(--cor-fundo-creme);
+  font-weight: bold;
+  border: 1px solid var(--cor-fundo-creme);
+  padding: 8px 16px;
+  border-radius: 20px;
+  transition: 0.3s;
+}
+
+.btn-back-nav:hover {
+  background-color: var(--cor-fundo-creme);
+  color: var(--cor-navbar-verde);
+}

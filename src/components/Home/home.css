@@ -2,23 +2,18 @@
    1. PALETA DE CORES (VINTAGE EARTHY)
    ========================================= */
 :root {
-  --cor-fundo-creme: #FFF6DA;   /* Fundo Geral */
-  --cor-navbar-verde: #889E73;  /* Verde Oliva (Navbar) */
-  --cor-destaque-red: #A94A4A;  /* Terracota (Títulos, Footer, Botões CTA) */
-  --cor-acento-yellow: #F4D793; /* Amarelo (Detalhes, Botão Login) */
-  
-  --cor-texto: #2c3e50;         /* Cinza Escuro (Leitura) */
+  --cor-fundo-creme: #FFF6DA;
+  --cor-navbar-verde: #889E73;
+  --cor-destaque-red: #A94A4A;
+  --cor-acento-yellow: #F4D793;
+  --cor-texto: #2c3e50;
   --cor-branco: #ffffff;
 }
 
 /* =========================================
    2. RESET GERAL
    ========================================= */
-* {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
-}
+* { margin: 0; padding: 0; box-sizing: border-box; }
 
 body {
   font-family: 'Inter', sans-serif;
@@ -38,12 +33,14 @@ body {
   height: 80px; 
   
   display: flex;
-  justify-content: space-between;
-  align-items: center;
   
+  /* --- MUDANÇA AQUI: Joga o Logo pra esq e o resto pra dir --- */
+  justify-content: space-between; 
+  
+  align-items: center;
   padding: 0 40px;
   background-color: var(--cor-navbar-verde);
-  box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+  box-shadow: 0 4px 10px rgba(0,0,0,0.15);
   z-index: 9999;
 }
 
@@ -52,21 +49,168 @@ body {
   display: flex;
   align-items: center;
   height: 100%;
+  /* Não precisa mais de margem forçada, o space-between cuida disso */
 }
 
 .logo-img {
-  max-height: 55px; /* Altura controlada */
+  max-height: 55px;
   width: auto;
   object-fit: contain;
   cursor: pointer;
   transition: transform 0.3s ease;
 }
 
-.logo-img:hover {
-  transform: scale(1.05);
+.logo-img:hover { transform: scale(1.05); }
+
+/* Container de Ações (Direita) */
+.nav-actions {
+  display: flex;
+  align-items: center;
+  gap: 25px; 
+  /* Garante que os itens fiquem colados na direita */
+  justify-content: flex-end; 
 }
 
-/* Links */
+/* =========================================
+   4. ITENS DO USUÁRIO
+   ========================================= */
+
+/* PERFIL */
+.user-menu-container { position: relative; }
+
+.user-btn {
+  background: none;
+  border: none;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  cursor: pointer;
+  padding: 5px;
+}
+
+.user-name {
+  font-weight: 600;
+  color: var(--cor-fundo-creme);
+  font-size: 1rem;
+}
+
+.user-avatar {
+  background-color: rgba(255, 255, 255, 0.2);
+  border-radius: 50%;
+  width: 38px;
+  height: 38px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--cor-fundo-creme);
+  border: 2px solid transparent;
+  transition: 0.3s;
+}
+
+.user-btn:hover .user-avatar {
+  border-color: var(--cor-acento-yellow);
+  background-color: rgba(255, 255, 255, 0.3);
+}
+
+/* DESAPEGAR */
+.link-desapegar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: bold;
+  color: var(--cor-fundo-creme);
+  text-decoration: none;
+  border: 1px solid rgba(255, 246, 218, 0.5);
+  padding: 8px 18px;
+  border-radius: 20px;
+  transition: 0.3s;
+  font-size: 0.95rem;
+}
+
+.link-desapegar:hover {
+  background-color: var(--cor-fundo-creme);
+  color: var(--cor-navbar-verde);
+  border-color: var(--cor-fundo-creme);
+}
+
+/* CARRINHO */
+.link-carrinho {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--cor-fundo-creme);
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 0.95rem;
+  padding: 8px 12px;
+  border-radius: 8px;
+  transition: 0.3s;
+}
+
+.link-carrinho:hover {
+  background-color: rgba(255, 246, 218, 0.1);
+  color: var(--cor-acento-yellow);
+  transform: translateY(-2px);
+}
+
+/* =========================================
+   5. DROPDOWN (MENU SUSPENSO)
+   ========================================= */
+.dropdown-menu {
+  position: absolute;
+  top: 130%;
+  right: 0; /* Alinha à direita do botão de perfil */
+  background-color: white;
+  min-width: 220px;
+  border-radius: 10px;
+  box-shadow: 0 5px 20px rgba(0,0,0,0.15);
+  overflow: hidden;
+  z-index: 1000;
+  border: 1px solid #f0f0f0;
+  animation: fadeIn 0.2s ease-in-out;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(-10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.dropdown-header {
+  padding: 15px;
+  font-size: 0.85rem;
+  color: #999;
+  text-transform: uppercase;
+  font-weight: bold;
+  border-bottom: 1px solid #eee;
+}
+
+.dropdown-item {
+  display: block;
+  padding: 12px 20px;
+  color: #333;
+  text-decoration: none;
+  font-size: 0.95rem;
+  transition: background 0.2s;
+  background: none;
+  border: none;
+  width: 100%;
+  text-align: left;
+  cursor: pointer;
+}
+
+.dropdown-item:hover {
+  background-color: #f9f9f9;
+  color: var(--cor-destaque-red);
+}
+
+.dropdown-divider { height: 1px; background-color: #eee; margin: 5px 0; }
+
+.btn-logout { color: #d32f2f; font-weight: bold; }
+.btn-logout:hover { background-color: #ffebeb; }
+
+/* =========================================
+   6. LINKS DE VISITANTE
+   ========================================= */
 .nav-links {
   display: flex;
   list-style: none;
@@ -77,7 +221,7 @@ body {
 
 .nav-links a {
   text-decoration: none;
-  color: var(--cor-fundo-creme); /* Creme para contrastar com o verde */
+  color: var(--cor-fundo-creme);
   font-size: 15px;
   font-weight: 600;
   text-transform: uppercase;
@@ -85,11 +229,8 @@ body {
   transition: color 0.3s;
 }
 
-.nav-links a:hover {
-  color: var(--cor-acento-yellow); /* Amarelo no hover */
-}
+.nav-links a:hover { color: var(--cor-acento-yellow); }
 
-/* Botão Login (Amarelo) */
 .btn-login {
   background-color: var(--cor-acento-yellow);
   color: var(--cor-destaque-red);
@@ -109,65 +250,99 @@ body {
 }
 
 /* =========================================
-   4. HERO SECTION (INÍCIO)
+   7. FEED DE PRODUTOS
+   ========================================= */
+.feed-container {
+  padding: 120px 20px 60px;
+  max-width: 1200px;
+  margin: 0 auto;
+  min-height: 80vh;
+}
+
+.feed-header { text-align: center; margin-bottom: 40px; }
+.feed-header h1 { color: var(--cor-destaque-red); font-size: 2.5rem; font-family: serif; }
+.feed-header p { color: var(--cor-navbar-verde); font-weight: 500; }
+
+.produtos-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+  gap: 30px;
+}
+
+.loading-text { text-align: center; font-size: 1.2rem; color: #666; width: 100%; grid-column: 1 / -1; }
+
+.produto-card {
+  background: white;
+  border-radius: 15px;
+  overflow: hidden;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+  transition: transform 0.3s;
+  border: 1px solid #eee;
+}
+
+.produto-card:hover { transform: translateY(-5px); box-shadow: 0 10px 20px rgba(0,0,0,0.15); }
+
+.produto-img-placeholder {
+  height: 200px;
+  background-color: #f0f0f0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 3rem;
+  color: #ccc;
+}
+
+.produto-info { padding: 20px; text-align: center; }
+.produto-info h3 { font-size: 1.1rem; margin-bottom: 10px; color: #333; }
+.produto-info .tamanho { color: #666; font-size: 0.9rem; margin-bottom: 5px; }
+.produto-info .preco { color: var(--cor-navbar-verde); font-weight: bold; font-size: 1.3rem; margin-bottom: 15px; }
+
+.btn-comprar {
+  background-color: var(--cor-destaque-red);
+  color: white;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 5px;
+  cursor: pointer;
+  width: 100%;
+  font-weight: bold;
+}
+.btn-comprar:hover { background-color: #8a3b3b; }
+
+/* =========================================
+   8. ESTILOS DO VISITANTE (HERO, SOBRE)
    ========================================= */
 .hero {
   width: 100%;
   height: 95vh;
-  
-  /* Gradiente Verde/Terracota sobre a foto */
   background: linear-gradient(rgba(136, 158, 115, 0.7), rgba(169, 74, 74, 0.4)),
               url('https://images.unsplash.com/photo-1556905055-8f358a7a47b2?q=80&w=2070');
-  
   background-size: cover;
   background-position: center;
-  background-attachment: fixed; /* Efeito Parallax */
-
+  background-attachment: fixed;
   padding-top: 80px; 
-  
   display: flex;
   justify-content: center;
   align-items: center;
   text-align: center;
 }
 
-/* Caixa de Vidro/Creme */
 .hero-content {
   max-width: 900px;
   padding: 50px;
-  
-  background-color: rgba(255, 246, 218, 0.9); /* Creme quase sólido */
+  background-color: rgba(255, 246, 218, 0.9);
   border-radius: 15px;
   border: 2px solid var(--cor-acento-yellow);
   box-shadow: 0 10px 30px rgba(0,0,0,0.2);
 }
 
-.hero h1 {
-  font-size: 3.5rem;
-  margin-bottom: 20px;
-  color: var(--cor-destaque-red);
-  font-family: serif; 
-  text-transform: uppercase;
-  letter-spacing: 2px;
-  font-weight: 700;
-}
+.hero h1 { font-size: 3.5rem; margin-bottom: 20px; color: var(--cor-destaque-red); font-family: serif; text-transform: uppercase; letter-spacing: 2px; font-weight: 700; }
+.hero p { font-size: 1.2rem; margin-bottom: 0; color: var(--cor-navbar-verde); font-weight: 600; }
 
-.hero p {
-  font-size: 1.2rem;
-  /* Removed margin-bottom since there is no button anymore */
-  margin-bottom: 0; 
-  color: var(--cor-navbar-verde);
-  font-weight: 600;
-}
-
-/* =========================================
-   5. SEÇÃO SOBRE & CARDS
-   ========================================= */
 .section-sobre {
   width: 100%;
   min-height: 80vh; 
   background-color: var(--cor-fundo-creme);
-  
   display: flex;
   flex-direction: column;
   justify-content: center;
@@ -175,39 +350,11 @@ body {
   padding: 100px 20px;
 }
 
-.about-content {
-  max-width: 900px;
-  text-align: center;
-  margin-bottom: 60px;
-}
+.about-content { max-width: 900px; text-align: center; margin-bottom: 60px; }
+.about-content h2 { font-size: 2.8rem; color: var(--cor-destaque-red); margin-bottom: 30px; font-family: serif; text-transform: uppercase; }
+.about-content p { font-size: 1.2rem; line-height: 2; color: var(--cor-texto); margin-bottom: 20px; max-width: 800px; margin-left: auto; margin-right: auto; }
 
-.about-content h2 {
-  font-size: 2.8rem;
-  color: var(--cor-destaque-red);
-  margin-bottom: 30px;
-  font-family: serif;
-  text-transform: uppercase;
-}
-
-.about-content p {
-  font-size: 1.2rem;
-  line-height: 2; /* Texto bem espaçado */
-  color: var(--cor-texto);
-  margin-bottom: 20px;
-  max-width: 800px;
-  margin-left: auto;
-  margin-right: auto;
-}
-
-/* --- CARDS DE BENEFÍCIOS --- */
-.benefits-grid {
-  display: flex;
-  justify-content: center;
-  gap: 30px;
-  flex-wrap: wrap;
-  width: 100%;
-  max-width: 1100px;
-}
+.benefits-grid { display: flex; justify-content: center; gap: 30px; flex-wrap: wrap; width: 100%; max-width: 1100px; }
 
 .benefit-card {
   background-color: var(--cor-branco);
@@ -221,58 +368,37 @@ body {
   border: 2px solid transparent;
 }
 
-.benefit-card:hover {
-  transform: translateY(-10px);
-  border-color: var(--cor-acento-yellow);
-}
+.benefit-card:hover { transform: translateY(-10px); border-color: var(--cor-acento-yellow); }
 
-.icon {
-  font-size: 3rem;
-  margin-bottom: 20px;
-  display: block;
-}
+.icon { font-size: 3rem; margin-bottom: 20px; display: block; }
 
-.benefit-card h3 {
-  color: var(--cor-navbar-verde);
-  font-size: 1.5rem;
-  margin-bottom: 15px;
-  text-transform: uppercase;
-  font-weight: bold;
-}
+.benefit-card h3 { color: var(--cor-navbar-verde); font-size: 1.5rem; margin-bottom: 15px; text-transform: uppercase; font-weight: bold; }
+.benefit-card p { font-size: 1rem; color: #666; line-height: 1.6; }
 
-.benefit-card p {
-  font-size: 1rem;
-  color: #666;
-  line-height: 1.6;
-}
-
-/* --- BOTÃO JUNTE-SE A NÓS (CTA) --- */
 .btn-join {
   display: inline-block;
   padding: 18px 60px;
-  background-color: var(--cor-destaque-red); /* Terracota */
+  background-color: var(--cor-destaque-red);
   color: var(--cor-fundo-creme);
-  
   font-size: 1.2rem;
   font-weight: 800;
   text-decoration: none;
   border-radius: 8px;
   text-transform: uppercase;
   letter-spacing: 1.5px;
-  
   transition: all 0.3s ease;
   box-shadow: 0 5px 15px rgba(169, 74, 74, 0.4);
 }
 
 .btn-join:hover {
-  background-color: var(--cor-navbar-verde); /* Vira Verde */
+  background-color: var(--cor-navbar-verde);
   color: var(--cor-branco);
   transform: translateY(-5px) scale(1.02);
   box-shadow: 0 10px 25px rgba(136, 158, 115, 0.5);
 }
 
 /* =========================================
-   6. FOOTER (TERRACOTA)
+   9. FOOTER
    ========================================= */
 .footer {
   background-color: var(--cor-destaque-red);
@@ -280,6 +406,7 @@ body {
   padding: 60px 20px 20px;
   border-top: 5px solid var(--cor-acento-yellow);
   font-family: sans-serif;
+  margin-top: auto;
 }
 
 .footer-content {
@@ -292,41 +419,22 @@ body {
   border-bottom: 1px solid rgba(255, 246, 218, 0.3);
 }
 
-.footer-section {
-  margin: 15px 20px;
-  min-width: 200px;
-}
-
-.footer-section h3 {
-  font-size: 18px;
-  margin-bottom: 20px;
-  color: var(--cor-acento-yellow);
-  text-transform: uppercase;
-  font-weight: bold;
-}
-
-.footer-section p {
-  font-size: 14px;
-  line-height: 1.8;
-  color: var(--cor-fundo-creme);
-  opacity: 0.9;
-}
-
-.footer-bottom {
-  text-align: center;
-  padding-top: 20px;
-  font-size: 12px;
-  color: rgba(255, 246, 218, 0.6);
-}
+.footer-section { margin: 15px 20px; min-width: 200px; }
+.footer-section h3 { font-size: 18px; margin-bottom: 20px; color: var(--cor-acento-yellow); text-transform: uppercase; font-weight: bold; }
+.footer-section p { font-size: 14px; line-height: 1.8; color: var(--cor-fundo-creme); opacity: 0.9; }
+.footer-bottom { text-align: center; padding-top: 20px; font-size: 12px; color: rgba(255, 246, 218, 0.6); }
 
 /* =========================================
-   7. RESPONSIVIDADE
+   10. RESPONSIVIDADE
    ========================================= */
 @media (max-width: 768px) {
   .hero h1 { font-size: 2.2rem; }
   .navbar { padding: 0 20px; }
   .nav-links { display: none; } 
+  .feed-container { padding: 100px 20px 40px; }
   .section-sobre { padding: 60px 20px; }
   .benefit-card { width: 100%; }
   .btn-join { width: 100%; text-align: center; padding: 15px 0; }
+  .nav-actions { gap: 10px; }
+  .user-name, .link-desapegar span, .link-carrinho span { display: none; }
 }
