@@ -150,9 +150,20 @@ export default function CadastroPeca() {
         </div>
       </div>
 
-      <footer className="footer">
+      <footer id="contato" className="footer">
+        <div className="footer-content">
+          <div className="footer-section">
+            <h3>Lamigas Brechó</h3>
+            <p>Projeto acadêmico de IHC.<br />UFOP - João Monlevade.</p>
+          </div>
+          <div className="footer-section">
+            <h3>Contato</h3>
+            <p>Instagram: @lamigasbrecho</p>
+            <p>Email: contato@lamigas.com</p>
+          </div>
+        </div>
         <div className="footer-bottom">
-          <p>&copy; 2025 Lamigas Brechó.</p>
+          <p>&copy; 2025 Lamigas Brechó. Feito com amor.</p>
         </div>
       </footer>
     </div>
